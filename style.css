@@ -1,0 +1,233 @@
+/* ===== GLOBAL ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff7a00, #ffb347);
+}
+
+/* ===== HEADER ===== */
+.header {
+    background: #ff6a00;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.header h1 {
+    margin: 0;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+    margin-top: 10px;
+}
+
+nav a {
+    display: inline-block;
+    background: white;
+    color: #ff6a00;
+    margin: 5px;
+    padding: 8px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #ffd1a3;
+}
+
+/* ===== HOME ===== */
+.home {
+    color: white;
+    text-align: center;
+    padding-top: 100px;
+    height: 80vh;
+}
+
+/* MENU HOME (KOTAK) */
+/* MENU HOME (PERSEGI PANJANG) */
+.menu-home {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.menu-home a {
+    background: white;
+    color: #ff6a00;
+
+    padding: 10px 25px; /* bikin memanjang */
+    border-radius: 8px;
+
+    text-decoration: none;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+/* HOVER */
+.menu-home a:hover {
+    background: #ffd1a3;
+    transform: scale(1.05);
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    padding: 20px;
+}
+
+/* ===== CARD MENU ===== */
+.card {
+    background: #fff3e6;
+    color: #333;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 15px rgba(255, 122, 0, 0.6);
+}
+
+/* ISI CARD */
+.card-content {
+    max-width: 70%;
+}
+
+/* IKON */
+.icon {
+    font-size: 40px;
+}
+
+/* ===== INPUT ===== */
+input {
+    padding: 5px;
+    margin-top: 5px;
+    border: 1px solid #ff7a00;
+    border-radius: 5px;
+}
+
+/* ===== BUTTON ===== */
+button {
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin: 10px 5px 0 0;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: darkgreen;
+    transform: scale(1.05);
+}
+
+/* ===== TABLE ===== */
+#tabel {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* HEADER TABEL */
+#tabel th {
+    background-color: #cc5200;
+    color: white;
+    font-weight: bold;
+    padding: 10px;
+}
+
+/* STRIPED ROW */
+#tabel tr:nth-child(even) {
+    background-color: #ffe0cc;
+}
+
+#tabel tr:nth-child(odd) {
+    background-color: white;
+}
+
+/* HOVER ROW */
+#tabel tr:hover {
+    background-color: #ffd1a3;
+}
+
+/* ===== NOTIF ===== */
+#notif {
+    text-align: center;
+    color: #ff6a00;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* ===== BOX REKENING ===== */
+.rekening-box {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 10px;
+    max-width: 400px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== RESPONSIVE HP ===== */
+@media (max-width: 600px) {
+
+    /* HEADER */
+    .header h1 {
+        font-size: 20px;
+    }
+
+    /* NAV */
+    nav a {
+        display: block;
+        margin: 5px auto;
+        width: 80%;
+    }
+
+    /* MENU HOME */
+    .menu-home {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .menu-home a {
+        width: 80%;
+        text-align: center;
+    }
+
+    /* CARD MENU */
+    .card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .icon {
+        margin-top: 10px;
+    }
+
+    /* TABLE */
+    table {
+        font-size: 12px;
+    }
+
+    /* REKENING BOX */
+    .rekening-box {
+        width: 100%;
+    }
+}

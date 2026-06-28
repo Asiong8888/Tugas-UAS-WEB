@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran Hendri Hungry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+    <h1>🔥 Hendri Hungry</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="pembayaran.html">Pembayaran</a>
+    </nav>
+</div>
+
+<div class="container">
+
+<h2>Keranjang</h2>
+
+<table border="1" width="100%" id="tabel">
+    <tr>
+        <th>Menu</th>
+        <th>Jumlah</th>
+        <th>Harga</th>
+    </tr>
+</table>
+
+<h3>Total: <span id="total">Rp. 0,00</span></h3>
+
+<h3>Silahkan Transfer ke nomor rekening berikut:</h3>
+
+<div class="rekening-box">
+    <p><b>No Rekening:</b> 11223434</p>
+    <p><b>Nama:</b> Hendri Jaya</p>
+    <p><b>Bank:</b> BCA</p>
+</div>
+
+<br>
+
+<h3>Upload Bukti Pembayaran</h3>
+<p>Setelah melakukan pembayaran melalui transfer diharapkan untuk melampirkan bukti di bawah ini.</p>
+
+<input type="file" id="bukti">
+
+<br><br>
+
+<button onclick="kirim()">Kirim Bukti</button>
+
+<p id="pesan"></p>
+
+</div>
+
+<script src="pembayaran.js">
+let ayam = localStorage.getItem("ayam") || 0;
+let nasi = localStorage.getItem("nasi") || 0;
+let teh = localStorage.getItem("teh") || 0;
+
+let total = 0;
+let tabel = document.getElementById("tabel");
+
+/* FORMAT RUPIAH */
+function formatRupiah(angka) {
+    return "Rp. " + angka.toLocaleString("id-ID") + ",00";
+}
+
+function tambah(nama, qty, harga) {
+    qty = parseInt(qty);
+    if(qty > 0){
+        let row = tabel.insertRow();
+        row.insertCell(0).innerHTML = nama;
+        row.insertCell(1).innerHTML = qty;
+        row.insertCell(2).innerHTML = formatRupiah(harga * qty);
+        total += harga * qty;
+    }
+}
+
+/* DATA */
+tambah("Ayam Goreng", ayam, 15000);
+tambah("Nasi Goreng", nasi, 12000);
+tambah("Es Teh Manis", teh, 5000);
+
+/* TOTAL */
+document.getElementById("total").innerHTML = formatRupiah(total);
+
+/* KIRIM BUKTI */
+function kirim() {
+    let file = document.getElementById("bukti").value;
+
+    if(file === "") {
+        document.getElementById("pesan").innerText = "Silakan upload bukti terlebih dahulu!";
+        document.getElementById("pesan").style.color = "red";
+    } else {
+        document.getElementById("pesan").innerText = "Terima kasih sudah membeli produk kami. Ditunggu pembelian selanjutnya 😊";
+        document.getElementById("pesan").style.color = "green";
+    }
+}
+</script>
+
+</body>
+</html>

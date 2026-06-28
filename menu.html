@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Hendri Hungry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+    <h1>🔥 Hendri Hungry</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="pembayaran.html">Pembayaran</a>
+    </nav>
+</div>
+
+<div class="container">
+
+    <!-- AYAM -->
+    <div class="card">
+        <div class="card-content">
+            <h3>Ayam Goreng</h3>
+            <p>Rp. 15.000,00</p>
+            <label>Jumlah:</label><br>
+            <input type="number" id="ayam" min="0" value="0">
+        </div>
+        <div class="icon">🍗</div>
+    </div>
+
+    <!-- NASI -->
+    <div class="card">
+        <div class="card-content">
+            <h3>Nasi Goreng</h3>
+            <p>Rp. 12.000,00</p>
+            <label>Jumlah:</label><br>
+            <input type="number" id="nasi" min="0" value="0">
+        </div>
+        <div class="icon">🍚</div>
+    </div>
+
+    <!-- TEH -->
+    <div class="card">
+        <div class="card-content">
+            <h3>Es Teh Manis</h3>
+            <p>Rp. 5.000,00</p>
+            <label>Jumlah:</label><br>
+            <input type="number" id="teh" min="0" value="0">
+        </div>
+        <div class="icon">🥤</div>
+    </div>
+
+    <button onclick="simpan()">Simpan Pesanan</button>
+    <button onclick="reset()">Koreksi Pesanan</button>
+
+</div>
+
+<p id="notif" style="color: green; font-weight: bold;"></p>
+
+<script src="script.js">
+function simpan() {
+    let ayam = document.getElementById("ayam").value;
+    let nasi = document.getElementById("nasi").value;
+    let teh = document.getElementById("teh").value;
+
+    localStorage.setItem("ayam", ayam);
+    localStorage.setItem("nasi", nasi);
+    localStorage.setItem("teh", teh);
+
+    document.getElementById("notif").innerText = "Pesanan disimpan!";
+}
+
+function reset() {
+    document.getElementById("ayam").value = 0;
+    document.getElementById("nasi").value = 0;
+    document.getElementById("teh").value = 0;
+
+    localStorage.clear();
+
+    document.getElementById("notif").innerText = "Pesanan dikosongkan!";
+}
+</script>
+</body>
+</html>
